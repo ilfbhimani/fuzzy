@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuzzy Set Operations Calculator</title>
+    <meta
+      name="description"
+      content="A premium, responsive fuzzy set operations calculator with theory, examples, charts, and export tools."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-shell" aria-hidden="true">
+      <div class="particle particle-1"></div>
+      <div class="particle particle-2"></div>
+      <div class="particle particle-3"></div>
+      <div class="particle particle-4"></div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p>Preparing calculation</p>
+    </div>
+
+    <header class="top-nav">
+      <a class="brand" href="#home">
+        <span class="brand-icon">∿</span>
+        <span>Fuzzy Set Operations Calculator</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#theory">Theory</a>
+        <a href="#examples">Examples</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero glass-card">
+        <div class="hero-content">
+          <p class="eyebrow">Academic-grade fuzzy logic toolkit</p>
+          <h1>
+            Fuzzy Set Operations<br />
+            <span class="typing-text" id="typingText"></span>
+          </h1>
+          <p class="hero-copy">
+            Perform fuzzy set operations instantly with step-by-step calculations,
+            interactive visualizations, and polished exports designed for study and presentation.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calculator">Open Calculator</a>
+            <a class="btn btn-secondary" href="#theory">Explore Theory</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>11+</strong>
+              <span>Operations</span>
+            </div>
+            <div>
+              <strong>3</strong>
+              <span>Visual Charts</span>
+            </div>
+            <div>
+              <strong>4</strong>
+              <span>Export Formats</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-preview glass-card compact">
+          <div class="preview-pill">Live demo</div>
+          <h3>Instant results</h3>
+          <p>Union, intersection, complements, differences, and more in a single workspace.</p>
+          <div class="preview-steps">
+            <span>Validate</span>
+            <span>Calculate</span>
+            <span>Visualize</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="calculator">
+        <div class="section-heading">
+          <p class="eyebrow">Calculator Workspace</p>
+          <h2>Enter fuzzy sets and compute with confidence</h2>
+          <p>Use the text inputs or edit the table directly. Validation is automatic and results update instantly.</p>
+        </div>
+
+        <div class="calculator-grid">
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <h3>Input fuzzy sets</h3>
+              <span class="chip">Live validation</span>
+            </div>
+
+            <label class="field-label" for="universeInput">Universe</label>
+            <textarea id="universeInput" rows="2" spellcheck="false"></textarea>
+
+            <label class="field-label" for="setAInput">Fuzzy Set A</label>
+            <textarea id="setAInput" rows="2" spellcheck="false"></textarea>
+
+            <label class="field-label" for="setBInput">Fuzzy Set B</label>
+            <textarea id="setBInput" rows="2" spellcheck="false"></textarea>
+
+            <div class="table-wrapper">
+              <table class="editable-table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>A</th>
+                    <th>B</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="action-row">
+              <button class="btn btn-secondary" id="loadSampleBtn">Load Sample Data</button>
+              <button class="btn btn-secondary" id="resetCalcBtn">Reset Calculator</button>
+            </div>
+            <div class="message" id="messageBox" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="glass-card panel-card results-card">
+            <div class="panel-header">
+              <h3>Operations</h3>
+              <span class="chip">Choose one</span>
+            </div>
+            <div class="operations-grid">
+              <button class="operation-btn" data-op="union">Union</button>
+              <button class="operation-btn" data-op="intersection">Intersection</button>
+              <button class="operation-btn" data-op="complementA">Complement A</button>
+              <button class="operation-btn" data-op="complementB">Complement B</button>
+              <button class="operation-btn" data-op="differenceAB">A − B</button>
+              <button class="operation-btn" data-op="differenceBA">B − A</button>
+              <button class="operation-btn" data-op="algebraicSum">Algebraic Sum</button>
+              <button class="operation-btn" data-op="algebraicProduct">Algebraic Product</button>
+              <button class="operation-btn" data-op="boundedSum">Bounded Sum</button>
+              <button class="operation-btn" data-op="boundedDifference">Bounded Difference</button>
+              <button class="operation-btn" data-op="cartesian">Cartesian Product</button>
+              <button class="operation-btn secondary" data-op="clear">Clear All</button>
+            </div>
+
+            <div class="result-panel">
+              <div class="panel-header">
+                <h3>Result</h3>
+                <div class="result-actions">
+                  <button class="icon-btn" id="copyResultBtn" title="Copy result">📋</button>
+                  <button class="icon-btn" id="downloadCsvBtn" title="Download CSV">⬇️</button>
+                  <button class="icon-btn" id="printResultBtn" title="Print result">🖨️</button>
+                  <button class="icon-btn" id="pdfResultBtn" title="Save as PDF">📄</button>
+                </div>
+              </div>
+              <div id="formulaOutput" class="formula-output">Select an operation to begin.</div>
+              <div id="stepsOutput" class="steps-output"></div>
+              <div id="resultTable" class="result-table"></div>
+              <div id="matrixOutput" class="matrix-output"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="glass-card chart-card">
+            <div class="panel-header">
+              <h3>Bar Chart</h3>
+              <button class="btn btn-small" id="barPngBtn">Download PNG</button>
+            </div>
+            <div id="barChart" class="chart-container"></div>
+          </div>
+          <div class="glass-card chart-card">
+            <div class="panel-header">
+              <h3>Radar Chart</h3>
+              <button class="btn btn-small" id="radarPngBtn">Download PNG</button>
+            </div>
+            <div id="radarChart" class="chart-container"></div>
+          </div>
+          <div class="glass-card chart-card">
+            <div class="panel-header">
+              <h3>Line Chart</h3>
+              <button class="btn btn-small" id="linePngBtn">Download PNG</button>
+            </div>
+            <div id="lineChart" class="chart-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="theory">
+        <div class="section-heading">
+          <p class="eyebrow">Theory Notes</p>
+          <h2>Core operations explained clearly</h2>
+          <p>Each operation is defined with the formula, an intuitive explanation, and a compact example.</p>
+        </div>
+        <div class="theory-grid" id="theoryGrid"></div>
+      </section>
+
+      <section class="section" id="examples">
+        <div class="section-heading">
+          <p class="eyebrow">Solved Examples</p>
+          <h2>Five polished examples for classroom and study use</h2>
+        </div>
+        <div class="examples-grid" id="examplesGrid"></div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="glass-card about-card">
+          <div class="section-heading left-align">
+            <p class="eyebrow">About the tool</p>
+            <h2>Built for learning, teaching, and presentation</h2>
+          </div>
+          <p>
+            This offline web app brings together fuzzy set theory, interactive computation, and clean visual storytelling in one lightweight experience. It is designed for students, educators, and researchers who want a polished way to explore operations beyond the classroom whiteboard.
+          </p>
+          <ul class="feature-list">
+            <li>Offline-ready and dependency-free</li>
+            <li>Responsive for phones, tablets, and desktops</li>
+            <li>Supports step-by-step reasoning and charting</li>
+            <li>Includes export tools for reports and assignments</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer glass-card">
+      <p>Developed for Fuzzy Logic Laboratory</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
